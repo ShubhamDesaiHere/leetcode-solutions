@@ -1,8 +1,15 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
-        int n = nums.size();
-        return nums[n/2];
+    int ans=nums[0];
+    int c=1;
+    for (int i=1;i<nums.size();i++){
+        if (c==0){
+            ans=nums[i];
+            c=1;
+        }else if(nums[i]==ans){c++; }
+        else{c--;}
+    }
+    return ans;  
     }
 };
